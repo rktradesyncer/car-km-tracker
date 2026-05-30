@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // All access goes through the Next.js server using the Firebase Admin SDK,
+    // which bypasses these rules. Direct client access is fully denied, so the
+    // app's PIN (enforced server-side) is the only way to read/write data.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
